@@ -1,13 +1,71 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>registro</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="registro-content">
+  <div class="registro-container">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">registro</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <div class="logo-section">
+      <div class="logo-circle">
+        <ion-icon name="medical" size="large"></ion-icon>
+      </div>
+      <h1>Crear cuenta</h1>
+      <p>Regístrate en Farmasonitas</p>
+    </div>
+
+    <div class="form-section">
+      <ion-item class="input-item">
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        <ion-input
+          type="text"
+          placeholder="Nombre completo"
+          [(ngModel)]="nombre">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-icon name="mail-outline" slot="start"></ion-icon>
+        <ion-input
+          type="email"
+          placeholder="Correo electrónico"
+          [(ngModel)]="email">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        <ion-input
+          [type]="verPassword ? 'text' : 'password'"
+          placeholder="Contraseña"
+          [(ngModel)]="password">
+        </ion-input>
+        <ion-icon
+          [name]="verPassword ? 'eye-off-outline' : 'eye-outline'"
+          slot="end"
+          (click)="verPassword = !verPassword"
+          style="cursor:pointer; color:#888;">
+        </ion-icon>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        <ion-input
+          [type]="verConfirmar ? 'text' : 'password'"
+          placeholder="Confirmar contraseña"
+          [(ngModel)]="confirmar">
+        </ion-input>
+        <ion-icon
+          [name]="verConfirmar ? 'eye-off-outline' : 'eye-outline'"
+          slot="end"
+          (click)="verConfirmar = !verConfirmar"
+          style="cursor:pointer; color:#888;">
+        </ion-icon>
+      </ion-item>
+
+      <ion-button expand="block" class="registro-btn" (click)="registro()">
+        Crear cuenta
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" class="login-btn" (click)="irALogin()">
+        Ya tengo cuenta
+      </ion-button>
+    </div>
+
+  </div>
 </ion-content>

@@ -1,7 +1,6 @@
 <ion-content class="login-content">
   <div class="login-container">
 
-    <!-- Logo -->
     <div class="logo-section">
       <div class="logo-circle">
         <ion-icon name="medical" size="large"></ion-icon>
@@ -10,26 +9,29 @@
       <p>Tu botica de confianza</p>
     </div>
 
-    <!-- Formulario -->
     <div class="form-section">
       <ion-item class="input-item">
         <ion-icon name="mail-outline" slot="start"></ion-icon>
         <ion-input
           type="email"
           placeholder="Correo electrónico"
-          [(ngModel)]="email"
-          labelPlacement="floating">
+          [(ngModel)]="email">
         </ion-input>
       </ion-item>
 
       <ion-item class="input-item">
         <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
         <ion-input
-          type="password"
+          [type]="verPassword ? 'text' : 'password'"
           placeholder="Contraseña"
-          [(ngModel)]="password"
-          labelPlacement="floating">
+          [(ngModel)]="password">
         </ion-input>
+        <ion-icon
+          [name]="verPassword ? 'eye-off-outline' : 'eye-outline'"
+          slot="end"
+          (click)="verPassword = !verPassword"
+          style="cursor:pointer; color:#888;">
+        </ion-icon>
       </ion-item>
 
       <ion-button expand="block" class="login-btn" (click)="login()">

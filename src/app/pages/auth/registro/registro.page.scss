@@ -1,0 +1,94 @@
+ion-content.registro-content {
+  --background: linear-gradient(135deg, hsl(197, 61%, 26%) 0%, hwb(187 21% 21%) 100%);
+}
+
+.registro-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 32px;
+
+  .logo-circle {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+
+    ion-icon {
+      font-size: 40px;
+      color: hsl(194, 64%, 33%);
+    }
+  }
+
+  h1 {
+    color: white;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  p {
+    color: rgba(255,255,255,0.8);
+    margin: 4px 0 0;
+  }
+}
+
+.form-section {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  border-radius: 20px;
+  padding: 24px 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  overflow: hidden;
+
+  .input-item {
+  --border-radius: 10px;
+  --background: #f5f5f5;
+  --padding-start: 10px;
+  --inner-padding-end: 10px;
+  --min-height: 48px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+
+  ion-icon[slot="start"] {
+    font-size: 20px;
+    color: #888;
+    margin-right: 8px;
+    min-width: 20px;
+  }
+}
+  ion-input {
+    --color: #333333;
+    --placeholder-color: #999999;
+  }
+
+  .registro-btn {
+    --background: #187b8d;
+    --border-radius: 10px;
+    margin-top: 20px;
+    height: 48px;
+    font-weight: 600;
+  }
+
+  .login-btn {
+    --border-radius: 10px;
+    --color: hsl(194, 61%, 26%);
+    --border-color: hsl(194, 61%, 26%);
+    margin-top: 8px;
+    height: 48px;
+  }
+}

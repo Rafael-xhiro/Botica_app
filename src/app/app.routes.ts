@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
   {
@@ -18,41 +19,49 @@ export const routes: Routes = [
   },
   {
     path: 'cliente/inicio',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/cliente/inicio/inicio.page').then(m => m.InicioPage),
   },
   {
     path: 'cliente/catalogo',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/cliente/catalogo/catalogo.page').then(m => m.CatalogoPage),
   },
   {
     path: 'cliente/carrito',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/cliente/carrito/carrito.page').then(m => m.CarritoPage),
   },
   {
     path: 'cliente/mis-pedidos',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/cliente/mis-pedidos/mis-pedidos.page').then(m => m.MisPedidosPage),
   },
   {
     path: 'admin/dashboard',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/admin/dashboard/dashboard.page').then(m => m.DashboardPage),
   },
   {
     path: 'admin/productos',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/admin/productos/productos.page').then(m => m.ProductosPage),
   },
   {
     path: 'admin/pedidos',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/admin/pedidos/pedidos.page').then(m => m.PedidosPage),
   },
   {
     path: 'repartidor/entregas',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/repartidor/entregas/entregas.page').then(m => m.EntregasPage),
   },
