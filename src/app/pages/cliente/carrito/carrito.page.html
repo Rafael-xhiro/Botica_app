@@ -1,0 +1,77 @@
+<ion-header>
+  <ion-toolbar class="toolbar-custom">
+
+    <!-- Flecha atrás -->
+    <ion-buttons slot="start">
+      <ion-button routerLink="/cliente/catalogo">
+        <ion-icon name="arrow-back-outline" class="icono-retroceso"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <!-- Título -->
+    <ion-title>
+      Pedido
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="light">
+
+  <div class="pedido-container">
+
+    <h2 class="seccion-titulo">Tu Pedido</h2>
+
+    <ion-list lines="none" class="lista-pedido">
+
+      <ion-item *ngFor="let item of pedido" class="item-pedido">
+
+        <img [src]="item.imagen" slot="start" class="img-producto" />
+
+        <ion-label>
+          <h2 class="nombre-producto">{{ item.nombre }}</h2>
+          <p class="cantidad-producto">Cant: {{ item.cantidad }}</p>
+          <p class="precio-producto">S/ {{ (item.precio * item.cantidad).toFixed(2) }}</p>
+        </ion-label>
+
+        <ion-button
+          slot="end"
+          fill="clear"
+          color="danger"
+          (click)="eliminar(item)"
+          class="btn-eliminar">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+
+      </ion-item>
+
+    </ion-list>
+
+    <div class="total-row">
+      <span class="total-label">Total a Pagar:</span>
+      <span class="total-valor">S/ {{ total().toFixed(2) }}</span>
+    </div>
+
+  </div>
+
+  <!-- Botones de pago -->
+  <div class="botones-pago">
+
+    <ion-button expand="block" class="btn-yape" (click)="comprar()">
+      <ion-icon slot="start" name="qr-code-outline"></ion-icon>
+      Pagar con Yape
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" class="btn-tarjeta" (click)="comprar()">
+      <ion-icon slot="start" name="card-outline"></ion-icon>
+      Pagar con Tarjeta
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" class="btn-contraentrega" (click)="comprar()">
+      <ion-icon slot="start" name="cash-outline"></ion-icon>
+      Pago Contraentrega
+    </ion-button>
+
+  </div>
+
+</ion-content>
