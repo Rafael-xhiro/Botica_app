@@ -1,13 +1,59 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>inicio</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content color="light">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">inicio</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <!-- Header -->
+  <div class="header-bienvenida">
+    <div class="header-row">
+      <div>
+        <h2>Hola, {{ nombreUsuario }} 👋</h2>
+        <p>Bienvenido a Farmasonitas</p>
+      </div>
+      <div class="logo-mini">✱</div>
+    </div>
+  </div>
+
+  <!-- Banner -->
+  <div class="banner" (click)="router.navigate(['/cliente/catalogo'])">
+    <div class="banner-texto">
+      <h3>Entrega a domicilio</h3>
+      <p>Recibe tus medicamentos en menos de 2 horas</p>
+      <ion-button size="small" class="btn-primario">Hacer pedido</ion-button>
+    </div>
+    <ion-icon name="car-outline" class="banner-icono"></ion-icon>
+  </div>
+
+  <!-- Accesos rápidos -->
+  <div class="seccion">
+    <h3 class="seccion-titulo">¿Qué deseas hacer?</h3>
+
+    <div class="accesos-grid">
+
+      <div class="acceso" (click)="router.navigate(['/cliente/catalogo'])">
+        <div class="acceso-icon teal">
+          <ion-icon name="grid-outline"></ion-icon>
+        </div>
+        <p>Ver catálogo</p>
+        <span>Todos los productos</span>
+      </div>
+
+      <div class="acceso" (click)="router.navigate(['/cliente/carrito'])">
+        <div class="acceso-icon blue">
+          <ion-icon name="cart-outline"></ion-icon>
+        </div>
+        <p>Mi carrito</p>
+        <span>{{ totalCarrito }} productos</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Recordatorios -->
+  <div class="seccion">
+    <h3 class="seccion-titulo">Recuerda</h3>
+
+    <div class="tip" *ngFor="let tip of tips">
+      <div class="tip-dot"></div>
+      <p>{{ tip }}</p>
+    </div>
+  </div>
+
 </ion-content>

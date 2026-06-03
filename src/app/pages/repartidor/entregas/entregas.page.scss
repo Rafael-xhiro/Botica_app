@@ -1,0 +1,119 @@
+ .entregas-content {
+  --background: #dce9f5;
+}
+
+.seccion-titulo {
+  background: #1a3a5c;
+  color: white;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.seccion-contenido.lista {
+  background: #b8d4ed;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.entrega-card {
+  background: white;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.entrega-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+
+  .entrega-id {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1a3a5c;
+  }
+}
+
+.estado-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: capitalize;
+  color: white;
+
+  &.pendiente  { background: #f39c12; }
+  &.en-camino  { background: #2980b9; }
+  &.entregado  { background: #27ae60; }
+  &.cancelado  { background: #e74c3c; }
+}
+
+.entrega-fila {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  ion-icon {
+    font-size: 1rem;
+    color: #2e6da4;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  span {
+    font-size: 0.85rem;
+    color: #333;
+    line-height: 1.4;
+  }
+}
+
+.btn-entregar {
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 4px;
+
+  ion-icon { font-size: 1.2rem; }
+  &:active { background: #1e8449; }
+}
+
+.entregado-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #27ae60;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 8px 0 4px;
+
+  ion-icon { font-size: 1.2rem; }
+}
+
+.vacio {
+  text-align: center;
+  padding: 40px 20px;
+  color: #2c5f8a;
+
+  ion-icon { font-size: 3rem; }
+  p { font-size: 0.9rem; margin-top: 8px; }
+  
+}

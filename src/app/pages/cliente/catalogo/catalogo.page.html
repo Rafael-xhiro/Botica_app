@@ -1,13 +1,170 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>catalogo</ion-title>
+<ion-header>
+
+  <ion-toolbar class="toolbar-custom">
+
+    <!-- Flecha -->
+    <ion-buttons slot="start">
+
+      <ion-button>
+
+        <ion-icon
+          name="arrow-back-outline"
+          class="icono-retroceso">
+        </ion-icon>
+
+      </ion-button>
+
+    </ion-buttons>
+
+    <!-- Logo + título -->
+    <ion-title>
+
+      <div class="titulo-logo">
+
+        <!-- LOGO -->
+        <div class="logo-circle-mini">
+
+          <span class="logo-asterisco">✱</span>
+
+        </div>
+
+        <span>
+          Farmasonitas
+        </span>
+
+      </div>
+
+    </ion-title>
+
+    <!-- Carrito -->
+    <ion-buttons slot="end">
+
+      <ion-button routerLink="/cliente/carrito">
+
+        <ion-icon
+          name="cart-outline">
+        </ion-icon>
+
+        <ion-badge color="danger">
+
+          {{ totalItems() }}
+
+        </ion-badge>
+
+      </ion-button>
+
+    </ion-buttons>
+
   </ion-toolbar>
+
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">catalogo</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content color="light">
+
+  <ion-grid>
+
+    <ion-row>
+
+      <ion-col
+        size="6"
+        *ngFor="let item of medicamentos">
+
+        <ion-card class="producto-card">
+
+          <ion-img
+            [src]="item.imagen">
+          </ion-img>
+
+          <ion-card-header>
+
+            <ion-card-title>
+
+              {{ item.nombre }}
+
+            </ion-card-title>
+
+            <ion-card-subtitle>
+
+              {{ item.descripcion }}
+
+            </ion-card-subtitle>
+
+          </ion-card-header>
+
+          <ion-card-content>
+
+            <h2>
+
+              S/{{ item.precio }}
+
+            </h2>
+
+            <p>
+
+              Stock: {{ item.stock }}
+
+            </p>
+
+            <div class="contador">
+
+              <ion-button
+                size="small"
+                color="danger"
+                (click)="quitar(item)">
+
+                -
+
+              </ion-button>
+
+              <span>
+
+                {{ item.cantidad }}
+
+              </span>
+
+              <ion-button
+                size="small"
+                class="btn-azul"
+                (click)="agregar(item)">
+
+                +
+
+              </ion-button>
+
+            </div>
+
+          </ion-card-content>
+
+        </ion-card>
+
+      </ion-col>
+
+    </ion-row>
+
+  </ion-grid>
+
 </ion-content>
+
+<!-- Botón inferior -->
+
+<ion-footer>
+
+  <ion-toolbar>
+
+    <ion-button
+      expand="block"
+      routerLink="/cliente/carrito"
+      class="boton-carrito btn-azul">
+
+      <ion-icon
+        slot="start"
+        name="cart-outline">
+      </ion-icon>
+
+      Ver Carrito ({{ totalItems() }})
+
+    </ion-button>
+
+  </ion-toolbar>
+
+</ion-footer>

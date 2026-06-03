@@ -1,13 +1,49 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>dashboard</ion-title>
+ <ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Panel Administrativo</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarSesion()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">dashboard</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="dashboard-content">
+
+  <div class="seccion-titulo">Pedidos de Hoy</div>
+  <div class="seccion-contenido">
+    <div class="numero-grande">{{ pedidosHoy }}</div>
+    <div class="subtexto">pedidos registrados hoy</div>
+  </div>
+
+  <div class="seccion-titulo">Medicamentos en Botica</div>
+  <div class="seccion-contenido">
+    <div class="numero-grande">{{ totalMedicamentos }}</div>
+    <div class="subtexto">productos en inventario</div>
+  </div>
+
+  <div class="seccion-titulo">⚠️ Productos con Poco Stock</div>
+  <div class="seccion-contenido lista">
+    <div class="producto-stock-item" *ngFor="let p of productosStockBajo">
+      <span class="producto-nombre">{{ p.nombre }}</span>
+      <span class="producto-stock-badge">Stock: {{ p.stock }}</span>
+    </div>
+    <div class="vacio" *ngIf="productosStockBajo.length === 0">
+      Todos los productos tienen stock suficiente
+    </div>
+  </div>
+
+  <div class="seccion-titulo">Accesos Rápidos</div>
+  <div class="seccion-contenido botones">
+    <button class="btn-accion" (click)="irA('/admin/productos')">
+      <ion-icon name="medkit-outline"></ion-icon>
+      Ver Productos
+    </button>
+    <button class="btn-accion" (click)="irA('/admin/pedidos')">
+      <ion-icon name="receipt-outline"></ion-icon>
+      Ver Pedidos
+    </button>
+  </div>
+
 </ion-content>

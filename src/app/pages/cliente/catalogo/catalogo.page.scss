@@ -1,0 +1,117 @@
+/* Toolbar */
+.toolbar-custom {
+  --background: #187b8d;
+  --color: white;
+}
+
+/* Flecha */
+.icono-retroceso {
+  font-size: 22px;
+  color: white;
+}
+
+/* Logo + texto */
+.titulo-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Logo circular */
+.logo-circle-mini {
+  width: 36px;
+  height: 36px;
+  background: white;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ASTERISCO estilo logo */
+.logo-asterisco {
+  color: #187b8d;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+
+  margin: 0;
+  padding: 0;
+
+  transform: translateY(1px) scale(1);
+
+  text-shadow:
+    0.4px 0 #187b8d,
+   -0.4px 0 #187b8d,
+    0 0.4px #187b8d,
+    0 -0.4px #187b8d;
+}
+
+/* Cards */
+.producto-card {
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.1);
+  margin: 8px;
+  text-align: center;
+  background: white;
+}
+
+/* Imagen */
+ion-img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  padding: 10px;
+  background: #fff;
+}
+
+/* Contador */
+.contador {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Precio */
+h2 {
+  color: #187b8d;
+  font-weight: bold;
+  font-size: 18px;
+  margin-top: 5px;
+}
+
+/* Botón azul */
+.btn-azul {
+  --background: #187b8d;
+  --color: white;
+}
+
+/* Botón carrito */
+.boton-carrito {
+  margin: 10px;
+  height: 50px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 15px;
+}
+
+/* Badge carrito */
+ion-badge {
+  margin-left: 5px;
+  font-size: 12px;
+  padding: 4px 6px;
+  min-width: 20px;
+}
+
+/* Títulos */
+ion-card-title {
+  font-size: 15px;
+}
+
+ion-card-subtitle {
+  font-size: 12px;
+}

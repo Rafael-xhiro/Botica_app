@@ -1,13 +1,67 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>entregas</ion-title>
+ <ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mis Entregas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarSesion()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">entregas</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="entregas-content">
+
+  <div class="seccion-titulo">Pedidos Asignados</div>
+
+  <div class="seccion-contenido lista">
+
+    <div class="entrega-card" *ngFor="let entrega of entregas">
+
+      <div class="entrega-encabezado">
+        <span class="entrega-id">Pedido #{{ entrega.id?.substring(0,6) | uppercase }}</span>
+        <span class="estado-badge {{ entrega.estado }}">{{ entrega.estado }}</span>
+      </div>
+
+      <div class="entrega-fila">
+        <ion-icon name="person-outline"></ion-icon>
+        <span>{{ entrega.clienteNombre }}</span>
+      </div>
+
+      <div class="entrega-fila">
+        <ion-icon name="location-outline"></ion-icon>
+        <span>{{ entrega.direccion }}</span>
+      </div>
+
+      <div class="entrega-fila">
+        <ion-icon name="call-outline"></ion-icon>
+        <span>{{ entrega.telefono }}</span>
+      </div>
+
+      <div class="entrega-fila">
+        <ion-icon name="cash-outline"></ion-icon>
+        <span>Total: S/ {{ entrega.total?.toFixed(2) }}</span>
+      </div>
+
+      <button
+        class="btn-entregar"
+        *ngIf="entrega.estado === 'en camino'"
+        (click)="marcarEntregado(entrega.id)">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        Marcar como Entregado
+      </button>
+
+      <div class="entregado-label" *ngIf="entrega.estado === 'entregado'">
+        <ion-icon name="checkmark-circle"></ion-icon>
+        Entregado
+      </div>
+
+    </div>
+
+    <div class="vacio" *ngIf="entregas.length === 0">
+      <ion-icon name="bicycle-outline"></ion-icon>
+      <p>No tienes entregas asignadas</p>
+    </div>
+
+  </div>
+
 </ion-content>

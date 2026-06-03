@@ -1,0 +1,141 @@
+.toolbar {
+  --background: #0f7c8a;
+  --color: white;
+}
+
+.header-container {
+  padding: 10px 15px;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-circle {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: white;
+  color: #0f7c8a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.titulo {
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+}
+
+/* FONDO GENERAL */
+.contenido {
+  --background: #f4f5f8;
+}
+
+/* TITULO */
+.titulo-pagina {
+  padding: 20px;
+}
+
+.titulo-pagina h1 {
+  margin: 0;
+  color: #111 !important;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.titulo-pagina p {
+  color: #555 !important;
+}
+
+/* TARJETA */
+.pedido-card {
+  background: #ffffff !important;
+  border-radius: 18px;
+  margin: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  border: 1px solid #e5e5e5;
+}
+
+/* CONTENIDO */
+ion-card-content {
+  background: white !important;
+  color: #111 !important;
+}
+
+/* TOP */
+.pedido-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pedido-top h2 {
+  margin: 0;
+  color: #111 !important;
+  font-weight: bold;
+}
+
+.pedido-top p {
+  color: #555 !important;
+  margin-top: 5px;
+}
+
+/* PRODUCTOS */
+.productos {
+  margin-top: 20px;
+}
+
+.producto {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+  color: #111 !important;
+  font-weight: 500;
+}
+
+/* REPARTIDOR */
+.repartidor-box {
+  margin-top: 20px;
+}
+
+.repartidor-box label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #111 !important;
+}
+
+/* SELECT */
+ion-select {
+  background: #f8f8f8;
+  border-radius: 10px;
+  padding: 10px;
+  color: #111 !important;
+  border: 1px solid #ccc;
+}
+
+/* FOOTER */
+.footer-card {
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-card h3 {
+  color: #0f7c8a !important;
+  margin: 0;
+  font-weight: bold;
+}
+
+/* BADGE */
+ion-badge {
+  font-size: 14px;
+  padding: 8px 12px;
+}

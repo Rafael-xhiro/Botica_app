@@ -1,20 +1,35 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { Component } from '@angular/core';
+import { CommonModule, NgFor } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import {
+  IonHeader, IonToolbar, IonTitle, IonContent,
+  IonButtons, IonButton, IonIcon, IonList, IonItem, IonLabel
+} from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { arrowBackOutline, trashOutline, qrCodeOutline, cardOutline, cashOutline } from 'ionicons/icons';
+import { CarritoService } from '../../../core/services/carrito.service';
 
 @Component({
   selector: 'app-carrito',
   templateUrl: './carrito.page.html',
   styleUrls: ['./carrito.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  imports: [
+    CommonModule, NgFor, RouterModule,
+    IonHeader, IonToolbar, IonTitle, IonContent,
+    IonButtons, IonButton, IonIcon, IonList, IonItem, IonLabel
+  ]
 })
-export class CarritoPage implements OnInit {
-
-  constructor() { }
-
-  ngOnInit() {
+export class CarritoPage {
+  constructor(public carritoService: CarritoService) {
+    addIcons({ arrowBackOutline, trashOutline, qrCodeOutline, cardOutline, cashOutline });
   }
 
+  get pedido() { return this.carritoService.getPedido(); }
+  total(): number { return this.carritoService.total(); }
+  eliminar(item: any) { this.carritoService.eliminar(item); }
+  comprar() {
+    alert('Compra realizada correctamente');
+    this.carritoService.vaciar();
+  }
 }

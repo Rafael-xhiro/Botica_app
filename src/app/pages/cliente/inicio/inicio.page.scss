@@ -1,0 +1,81 @@
+.header-bienvenida {
+  background: #187b8d;
+  padding: 20px 16px 24px;
+  .header-row {
+    display: flex; justify-content: space-between; align-items: center;
+    h2 { color: white; font-size: 20px; font-weight: 600; margin: 0; }
+    p  { color: rgba(255,255,255,0.8); font-size: 13px; margin: 0; }
+  }
+  .logo-mini {
+    width: 40px; height: 40px; background: white; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #187b8d; font-size: 22px; font-weight: 700;
+  }
+}
+
+.banner {
+  margin: 14px;
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex; justify-content: space-between; align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  h3 { color: #187b8d; font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+  p  { color: #666; font-size: 12px; margin: 0 0 10px; }
+  .banner-icono { font-size: 52px; color: #cce8ed; flex-shrink: 0; }
+  .btn-primario { --background: #187b8d; --border-radius: 8px; font-weight: 600; }
+}
+
+.seccion { padding: 0 14px 16px; }
+
+.seccion-titulo { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px; }
+
+.accesos-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  .acceso {
+    background: white; border-radius: 14px; padding: 14px;
+    display: flex; flex-direction: column; gap: 6px; cursor: pointer;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    p    { font-size: 13px; font-weight: 600; color: #222; margin: 0; }
+    span { font-size: 11px; color: #888; }
+  }
+  .acceso-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    ion-icon { font-size: 22px; }
+    &.teal  { background: #e1f5ee; ion-icon { color: #0F6E56; } }
+    &.amber { background: #faeeda; ion-icon { color: #854F0B; } }
+    &.blue  { background: #e6f1fb; ion-icon { color: #185FA5; } }
+    &.pink  { background: #fbeaf0; ion-icon { color: #993556; } }
+  }
+}
+
+.pedido-card {
+  background: white; border-radius: 14px; padding: 14px 16px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  .pedido-row {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+    .pedido-id { font-size: 14px; font-weight: 600; color: #222; }
+    .badge-estado {
+      background: #e1f5ee; color: #0F6E56;
+      font-size: 11px; border-radius: 20px; padding: 3px 10px; font-weight: 600;
+    }
+  }
+  .barra-progreso {
+    background: #f0f0f0; border-radius: 20px; height: 6px; margin-bottom: 8px;
+    .barra-fill { background: #187b8d; border-radius: 20px; height: 6px; transition: width 0.5s; }
+  }
+  .pasos {
+    display: flex; justify-content: space-between;
+    span { font-size: 10px; color: #bbb; }
+    span.activo { color: #187b8d; font-weight: 600; }
+  }
+}
+
+.tip {
+  background: white; border-radius: 12px; padding: 12px 14px;
+  display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  .tip-dot { width: 8px; height: 8px; border-radius: 50%; background: #187b8d; flex-shrink: 0; margin-top: 4px; }
+  p { font-size: 13px; color: #444; line-height: 1.4; }
+}
