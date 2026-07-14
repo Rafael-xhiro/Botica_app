@@ -1,59 +1,141 @@
-<ion-content color="light">
+<ion-content>
 
-  <!-- Header -->
-  <div class="header-bienvenida">
-    <div class="header-row">
+  <!-- HEADER -->
+  <div class="hero">
+    <div class="hero-top">
       <div>
-        <h2>Hola, {{ nombreUsuario }} 👋</h2>
-        <p>Bienvenido a Farmasonitas</p>
+        <p class="hero-sub">Bienvenido de vuelta</p>
+        <h2 class="hero-nombre">{{ nombreUsuario || 'Cliente' }} 👋</h2>
       </div>
-      <div class="logo-mini">✱</div>
+      <div class="hero-logo" (click)="abrirAjustes()">⚙️</div>
+    </div>
+
+    <!-- PEDIDO ACTIVO -->
+    <div class="pedido-activo" *ngIf="ultimoPedido" (click)="router.navigate(['/cliente/mis-pedidos'])">
+      <ion-icon [name]="iconoEstado(ultimoPedido.estado)" [style.color]="colorEstado(ultimoPedido.estado)"></ion-icon>
+      <div class="pedido-activo-info">
+        <span class="pedido-activo-lbl">Pedido en curso</span>
+        <span class="pedido-activo-estado" [style.color]="colorEstado(ultimoPedido.estado)">
+          {{ ultimoPedido.estado }}
+        </span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="chevron"></ion-icon>
     </div>
   </div>
 
-  <!-- Banner -->
+  <!-- BANNER -->
   <div class="banner" (click)="router.navigate(['/cliente/catalogo'])">
-    <div class="banner-texto">
-      <h3>Entrega a domicilio</h3>
-      <p>Recibe tus medicamentos en menos de 2 horas</p>
-      <ion-button size="small" class="btn-primario">Hacer pedido</ion-button>
+    <div class="banner-contenido">
+      <span class="banner-tag">Nuevo</span>
+      <h3>Entrega en 2 horas</h3>
+      <p>Medicamentos directo a tu puerta</p>
+      <ion-button size="small" class="btn-banner">Ver catálogo</ion-button>
     </div>
-    <ion-icon name="car-outline" class="banner-icono"></ion-icon>
+    <div class="banner-deco">
+      <ion-icon name="car-outline"></ion-icon>
+    </div>
   </div>
 
-  <!-- Accesos rápidos -->
+  <!-- ACCESOS -->
   <div class="seccion">
-    <h3 class="seccion-titulo">¿Qué deseas hacer?</h3>
-
+    <h3 class="seccion-titulo">¿Qué necesitas hoy?</h3>
     <div class="accesos-grid">
-
-      <div class="acceso" (click)="router.navigate(['/cliente/catalogo'])">
-        <div class="acceso-icon teal">
-          <ion-icon name="grid-outline"></ion-icon>
+      <div class="acceso" *ngFor="let a of accesos" (click)="router.navigate([a.ruta])">
+        <div class="acceso-icon" [style.background]="a.color">
+          <ion-icon [name]="a.icono" [style.color]="a.iconColor"></ion-icon>
         </div>
-        <p>Ver catálogo</p>
-        <span>Todos los productos</span>
+        <p>{{ a.label }}</p>
+        <span>{{ a.sub }}</span>
       </div>
-
-      <div class="acceso" (click)="router.navigate(['/cliente/carrito'])">
-        <div class="acceso-icon blue">
-          <ion-icon name="cart-outline"></ion-icon>
-        </div>
-        <p>Mi carrito</p>
-        <span>{{ totalCarrito }} productos</span>
-      </div>
-
     </div>
   </div>
 
-  <!-- Recordatorios -->
+  <!-- TIPS -->
   <div class="seccion">
     <h3 class="seccion-titulo">Recuerda</h3>
-
-    <div class="tip" *ngFor="let tip of tips">
-      <div class="tip-dot"></div>
-      <p>{{ tip }}</p>
+    <div class="tips-lista">
+      <div class="tip-item">
+        <div class="tip-dot"></div>
+        <p>Presenta tu receta para medicamentos controlados.</p>
+      </div>
+      <div class="tip-item">
+        <div class="tip-dot"></div>
+        <p>Puedes rastrear tu pedido en tiempo real.</p>
+      </div>
+      <div class="tip-item">
+        <div class="tip-dot"></div>
+        <p>Aprovecha las promociones del día en el catálogo.</p>
+      </div>
     </div>
+  </div>
+
+  <!-- PANEL DE AJUSTES -->
+  <div class="ajustes-overlay" *ngIf="mostrarAjustes" (click)="cerrarAjustes()"></div>
+
+  <div class="ajustes-panel" [class.abierto]="mostrarAjustes">
+
+    <div class="ajustes-header">
+      <h3>Ajustes</h3>
+      <ion-button fill="clear" (click)="cerrarAjustes()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <!-- PERFIL -->
+    <div class="ajustes-seccion">
+      <div class="ajustes-item perfil-item">
+        <div class="perfil-avatar">{{ nombreUsuario[0] || 'C' }}</div>
+        <div>
+          <p class="perfil-nombre">{{ nombreUsuario }}</p>
+          <span class="perfil-correo">{{ correoUsuario }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ajustes-divider"></div>
+
+    <!-- OPCIONES -->
+    <div class="ajustes-seccion">
+      <div class="ajustes-item" (click)="cambiarPassword()">
+        <div class="ajustes-item-icon" style="background:#e1f5ee">
+          <ion-icon name="lock-closed-outline" style="color:#0d8a91"></ion-icon>
+        </div>
+        <span>Cambiar contraseña</span>
+        <ion-icon name="chevron-forward-outline" class="ajustes-chevron"></ion-icon>
+      </div>
+
+      <div class="ajustes-item">
+        <div class="ajustes-item-icon" style="background:#faeeda">
+          <ion-icon name="notifications-outline" style="color:#854F0B"></ion-icon>
+        </div>
+        <span>Notificaciones</span>
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="notificaciones">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="ajustes-item" (click)="mostrarSobreNosotros()">
+        <div class="ajustes-item-icon" style="background:#e6f1fb">
+          <ion-icon name="information-circle-outline" style="color:#185FA5"></ion-icon>
+        </div>
+        <span>Sobre nosotros</span>
+        <ion-icon name="chevron-forward-outline" class="ajustes-chevron"></ion-icon>
+      </div>
+    </div>
+
+    <div class="ajustes-divider"></div>
+
+    <!-- CERRAR SESIÓN -->
+    <div class="ajustes-seccion">
+      <div class="ajustes-item cerrar-sesion" (click)="cerrarSesion()">
+        <div class="ajustes-item-icon" style="background:#fbeaf0">
+          <ion-icon name="log-out-outline" style="color:#993556"></ion-icon>
+        </div>
+        <span>Cerrar sesión</span>
+      </div>
+    </div>
+
   </div>
 
 </ion-content>

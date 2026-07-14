@@ -1,100 +1,119 @@
-<ion-header>
-  <ion-toolbar class="toolbar">
-
-    <div class="header-container">
-
-      <div class="logo-section">
-        <div class="logo-circle">
-          +
-        </div>
-
-        <span class="titulo">
-          Farmasonitas Admin
-        </span>
-      </div>
-
-    </div>
-
-  </ion-toolbar>
-</ion-header>
-
 <ion-content class="contenido">
 
-  <div class="titulo-pagina">
-    <h1>Gestión de Pedidos</h1>
-    <p>Administra los pedidos de todos los clientes</p>
+  <div class="topbar">
+    <ion-button fill="clear" class="btn-back" routerLink="/admin/dashboard">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </ion-button>
+    <div class="logo-circle">+</div>
+    <span class="titulo">Farmasonitas Admin</span>
   </div>
 
-  <ion-card class="pedido-card" *ngFor="let pedido of pedidos">
+  <div class="titulo-pagina">
+    <h1>Pedidos</h1>
+    <p>{{ pedidos.length }} pedidos en total</p>
+  </div>
 
-    <ion-card-content>
+  <div class="stats-row">
+    <div class="stat" *ngFor="let est of estadisticas">
+      <span class="stat-num" [style.color]="est.color">{{ est.total }}</span>
+      <span class="stat-lbl">{{ est.label }}</span>
+    </div>
+  </div>
 
-      <div class="pedido-top">
+  <div class="vacio" *ngIf="pedidos.length === 0">
+    <ion-icon name="receipt-outline"></ion-icon>
+    <p>No hay pedidos aún</p>
+  </div>
 
-        <div>
-          <h2>Pedido #00{{pedido.id}}</h2>
-          <p>{{pedido.cliente}}</p>
-          <p>{{pedido.direccion}}</p>
-        </div>
+  <div class="pedido-card" *ngFor="let pedido of pedidos">
 
-        <ion-badge color="warning">
-          {{pedido.estado}}
-        </ion-badge>
+    <!-- CABECERA -->
+    <div class="pedido-header">
+      <div class="pedido-avatar">{{ pedido.cliente?.charAt(0) || '?' }}</div>
+      <div class="pedido-info">
+        <h3>{{ pedido.cliente || 'Cliente' }}</h3>
+        <p>
+          <ion-icon name="location-outline"></ion-icon>
+          {{ pedido.direccion || 'Sin dirección' }}
+        </p>
+        <span class="metodo-pago">{{ pedido.metodoPago || '' }}</span>
+      </div>
+      <div class="estado-badge" [class]="'estado-' + slugEstado(pedido.estado)">
+        {{ pedido.estado || 'Pendiente' }}
+      </div>
+    </div>
 
+    <!-- PRODUCTOS -->
+    <div class="productos-lista">
+      <div class="prod-item" *ngFor="let p of pedido.productos">
+        <span class="prod-dot"></span>
+        <span class="prod-nombre">{{ p.nombre }}</span>
+        <span class="prod-cant">x{{ p.cantidad }}</span>
+        <span class="prod-precio">S/ {{ p.precio * p.cantidad }}</span>
+      </div>
+    </div>
+
+    <!-- REPARTIDOR -->
+    <div class="repartidor-box">
+      <ion-icon name="bicycle-outline"></ion-icon>
+
+      <div *ngIf="!pedido._editandoRepartidor" class="repartidor-valor">
+        <span>{{ pedido.repartidor || 'Sin asignar' }}</span>
+        <ion-button fill="clear" size="small" (click)="editarRepartidor(pedido)">
+          <ion-icon name="create-outline"></ion-icon>
+        </ion-button>
       </div>
 
-      <div class="productos">
+      <div *ngIf="pedido._editandoRepartidor" class="repartidor-editar">
+        <ion-item lines="none" class="input-rep">
+          <ion-input
+            [(ngModel)]="pedido._repartidorTemp"
+            placeholder="Nombre del repartidor">
+          </ion-input>
+        </ion-item>
+        <ion-button fill="clear" color="success" size="small" (click)="guardarRepartidor(pedido)">
+          <ion-icon name="checkmark-outline"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" color="medium" size="small" (click)="cancelarEditarRepartidor(pedido)">
+          <ion-icon name="close-circle-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
 
-        <div
-          class="producto"
-          *ngFor="let producto of pedido.productos"
-        >
-          <span>
-            {{producto.nombre}}
-          </span>
-
-          <span>
-            x{{producto.cantidad}}
-          </span>
-        </div>
-
+    <!-- FOOTER -->
+    <div class="pedido-footer">
+      <div class="total-box">
+        <span class="total-lbl">Total</span>
+        <span class="total-val">S/ {{ pedido.total }}</span>
       </div>
 
-      <div class="repartidor-box">
-
-        <label>Asignar repartidor</label>
-
-        <ion-select
-          [(ngModel)]="pedido.repartidor"
-          interface="popover"
-        >
-
-          <ion-select-option
-            *ngFor="let rep of repartidores"
-            [value]="rep"
-          >
-            {{rep}}
-          </ion-select-option>
-
-        </ion-select>
-
-      </div>
-
-      <div class="footer-card">
-
-        <h3>Total: S/{{pedido.total}}</h3>
-
+      <div class="acciones">
         <ion-button
-          color="primary"
-          (click)="cambiarEstado(pedido)"
-        >
-          Cambiar Estado
+          size="small" color="danger" fill="outline"
+          (click)="cancelarPedido(pedido)"
+          *ngIf="pedido.estado !== 'Cancelado' && pedido.estado !== 'Entregado'">
+          <ion-icon slot="start" name="close-circle-outline"></ion-icon>
+          Cancelar
         </ion-button>
 
+        <ion-button
+          size="small" color="danger"
+          (click)="eliminarPedido(pedido)">
+          <ion-icon slot="start" name="trash-outline"></ion-icon>
+          Eliminar
+        </ion-button>
+
+        <ion-button
+          size="small"
+          [disabled]="pedido.estado === 'Entregado' || pedido.estado === 'Cancelado'"
+          [color]="pedido.estado === 'Entregado' ? 'medium' : 'primary'"
+          (click)="cambiarEstado(pedido)">
+          <ion-icon slot="start" name="arrow-forward-outline"></ion-icon>
+          {{ siguienteEstado(pedido.estado) }}
+        </ion-button>
       </div>
+    </div>
 
-    </ion-card-content>
-
-  </ion-card>
+  </div>
 
 </ion-content>

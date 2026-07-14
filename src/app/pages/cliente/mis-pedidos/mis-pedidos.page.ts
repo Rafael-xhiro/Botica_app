@@ -1,24 +1,17 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, NgZone, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
+import { RouterModule } from '@angular/router';
 import {
-  IonContent,
-  IonHeader,
-  IonTitle,
-  IonToolbar,
-  IonCard,
-  IonCardContent,
-  IonIcon,
-  IonBadge,
-  IonButtons,
-  IonButton
+  IonContent, IonHeader, IonToolbar,
+  IonIcon, IonButton, IonButtons
 } from '@ionic/angular/standalone';
-
 import { addIcons } from 'ionicons';
 import {
-  arrowBackOutline,
-  cartOutline
+  arrowBackOutline, timeOutline, checkmarkCircleOutline,
+  bicycleOutline, cubeOutline, closeCircleOutline
 } from 'ionicons/icons';
+import { Firestore, collection, onSnapshot, query, where } from '@angular/fire/firestore';
+import { Auth } from '@angular/fire/auth';
 
 @Component({
   selector: 'app-mis-pedidos',
@@ -26,73 +19,58 @@ import {
   styleUrls: ['./mis-pedidos.page.scss'],
   standalone: true,
   imports: [
-    CommonModule,
-    IonContent,
-    IonHeader,
-    IonTitle,
-    IonToolbar,
-    IonCard,
-    IonCardContent,
-    IonIcon,
-    IonBadge,
-    IonButtons,
-    IonButton
+    CommonModule, RouterModule,
+    IonContent, IonHeader, IonToolbar,
+    IonIcon, IonButton, IonButtons
   ]
 })
 export class MisPedidosPage implements OnInit {
 
-  pedidos = [
-    {
-      id: '#001',
-      fecha: '20/05/2026',
-      estado: 'Entregado',
-      total: 132,
-      productos: [
-        {
-          nombre: 'Alcohol',
-          cantidad: 6,
-          precio: 72,
-          imagen: 'assets/img/alcohol.png'
-        },
-        {
-          nombre: 'Jarabe',
-          cantidad: 4,
-          precio: 60,
-          imagen: 'assets/img/jarabe.png'
-        }
-      ]
-    },
+  private firestore = inject(Firestore);
+  private auth      = inject(Auth);
+  private ngZone    = inject(NgZone);
 
-    {
-      id: '#002',
-      fecha: '22/05/2026',
-      estado: 'En camino',
-      total: 31,
-      productos: [
-        {
-          nombre: 'Paracetamol',
-          cantidad: 3,
-          precio: 15,
-          imagen: 'assets/img/paracetamol.png'
-        },
-
-        {
-          nombre: 'Ibuprofeno',
-          cantidad: 2,
-          precio: 16,
-          imagen: 'assets/img/ibuprofeno.png'
-        }
-      ]
-    }
-  ];
+  pedidos: any[] = [];
 
   constructor() {
     addIcons({
-      arrowBackOutline,
-      cartOutline
+      arrowBackOutline, timeOutline, checkmarkCircleOutline,
+      bicycleOutline, cubeOutline, closeCircleOutline
     });
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    const uid = this.auth.currentUser?.uid;
+    if (!uid) return;
 
+    const col = collection(this.firestore, 'pedidos');
+    const q = query(col, where('uid', '==', uid));
+    onSnapshot(q, snapshot => {
+      this.ngZone.run(() => {
+        this.pedidos = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      });
+    });
+  }
+
+  iconoEstado(estado: string) {
+    switch (estado) {
+      case 'Pendiente':  return 'time-outline';
+      case 'Preparando': return 'cube-outline';
+      case 'En camino':  return 'bicycle-outline';
+      case 'Entregado':  return 'checkmark-circle-outline';
+      case 'Cancelado':  return 'close-circle-outline';
+      default:           return 'time-outline';
+    }
+  }
+
+  colorEstado(estado: string) {
+    switch (estado) {
+      case 'Pendiente':  return '#f59e0b';
+      case 'Preparando': return '#3b82f6';
+      case 'En camino':  return '#8b5cf6';
+      case 'Entregado':  return '#10b981';
+      case 'Cancelado':  return '#ef4444';
+      default:           return '#888';
+    }
+  }
 }

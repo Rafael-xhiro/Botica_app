@@ -7,7 +7,7 @@ import {
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { medical, mailOutline, lockClosedOutline, personOutline, eyeOutline, eyeOffOutline } from 'ionicons/icons';
-import { Auth, createUserWithEmailAndPassword } from '@angular/fire/auth';
+import { Auth, createUserWithEmailAndPassword, updateProfile } from '@angular/fire/auth';
 import { Firestore, doc, setDoc } from '@angular/fire/firestore';
 
 @Component({
@@ -58,23 +58,26 @@ export class RegistroPage {
     await loading.present();
 
     try {
-      const resultado = await createUserWithEmailAndPassword(
-        this.auth, this.email, this.password
-      );
+  const resultado = await createUserWithEmailAndPassword(
+    this.auth, this.email, this.password
+  );
 
-      const uid = resultado.user.uid;
+  const uid = resultado.user.uid;
 
-      await setDoc(doc(this.firestore, `usuarios/${uid}`), {
-        nombre: this.nombre,
-        email: this.email,
-        rol: 'cliente',
-        fechaRegistro: new Date()
-      });
+  await setDoc(doc(this.firestore, `usuarios/${uid}`), {
+    nombre: this.nombre,
+    email: this.email,
+    rol: 'cliente',
+    fechaRegistro: new Date()
+  });
 
-      await loading.dismiss();
-      this.mostrarExito();
+  // ← AGREGA ESTA LÍNEA
+  await updateProfile(resultado.user, { displayName: this.nombre });
 
-    } catch (error: any) {
+  await loading.dismiss();
+  this.mostrarExito();
+
+} catch (error: any) {
       await loading.dismiss();
       this.mostrarError(this.traducirError(error.code));
     }

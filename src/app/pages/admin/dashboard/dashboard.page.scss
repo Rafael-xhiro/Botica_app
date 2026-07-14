@@ -1,67 +1,131 @@
-.dashboard-content {
-  --background: #dce9f5;
+ion-content.dashboard-content {
+  --background: #f0f4f8;
 }
 
-.seccion-titulo {
-  background: #1a3a5c;
-  color: white;
-  padding: 10px 16px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-top: 12px;
-}
-
-.seccion-contenido {
-  background: #b8d4ed;
+/* ── Topbar ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #187b8d;
   padding: 16px;
-  margin-bottom: 4px;
+  color: white;
 
-  .numero-grande {
-    font-size: 2.8rem;
+  img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: white;
+    padding: 4px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .btn-salir {
+    margin-left: auto;
+    --color: white;
+  }
+}
+
+/* ── Contenedor ── */
+.container {
+  padding: 16px;
+
+  h1 {
+    font-size: 24px;
     font-weight: 800;
     color: #1a3a5c;
-    text-align: center;
+    margin: 0;
   }
 
-  .subtexto {
-    text-align: center;
-    color: #2c5f8a;
-    font-size: 0.85rem;
-    margin-top: 4px;
-  }
-
-  &.lista {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 12px 16px;
-  }
-
-  &.botones {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  .subtitulo {
+    color: #888;
+    font-size: 13px;
+    margin: 4px 0 16px;
   }
 }
 
-.producto-stock-item {
+/* ── Tarjetas de estadísticas ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
   background: white;
-  border-radius: 8px;
-  padding: 10px 14px;
+  border-radius: 16px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+
+  &:first-child {
+    border-top: 4px solid #187b8d;
+  }
+
+  &:last-child {
+    border-top: 4px solid #e67e22;
+  }
+
+  .stat-numero {
+    font-size: 36px;
+    font-weight: 800;
+    color: #1a3a5c;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+  }
+}
+
+/* ── Sección card ── */
+.seccion-card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+
+  h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a3a5c;
+    margin: 0 0 12px;
+  }
+}
+
+/* ── Productos stock bajo ── */
+.producto-stock-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
 
   .producto-nombre {
-    font-size: 0.9rem;
+    font-size: 14px;
     font-weight: 600;
     color: #222;
   }
 
-  .producto-stock-badge {
-    background: #e67e22;
+  .badge-rojo {
+    background: #e74c3c;
     color: white;
-    font-size: 0.75rem;
+    font-size: 11px;
     font-weight: 700;
     padding: 3px 10px;
     border-radius: 20px;
@@ -70,18 +134,19 @@
 
 .vacio {
   text-align: center;
-  color: #2c5f8a;
-  font-size: 0.85rem;
+  color: #888;
+  font-size: 13px;
   padding: 8px 0;
 }
 
+/* ── Botones acceso rápido ── */
 .btn-accion {
-  background: #1a3a5c;
+  background: #187b8d;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 14px;
-  font-size: 0.95rem;
+  font-size: 15px;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -89,12 +154,13 @@
   gap: 10px;
   cursor: pointer;
   width: 100%;
+  margin-bottom: 10px;
 
   ion-icon {
-    font-size: 1.3rem;
+    font-size: 20px;
   }
 
   &:active {
-    background: #0f2540;
+    background: #145f6e;
   }
 }

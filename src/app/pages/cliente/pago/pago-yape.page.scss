@@ -1,0 +1,159 @@
+/* Toolbar */
+.toolbar-custom {
+  --background: #187b8d;
+  --color: white;
+}
+
+.icono-retroceso {
+  color: white;
+  font-size: 22px;
+}
+
+.titulo-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-circle-mini {
+  width: 36px;
+  height: 36px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-asterisco {
+  color: #187b8d;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Layout general */
+.contenedor {
+  padding: 16px;
+  padding-bottom: 90px;
+}
+
+ion-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Layout con QR al costado --- */
+.layout-pago {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+
+  // En pantallas angostas (celular en vertical), se apilan
+  @media (max-width: 576px) {
+    flex-direction: column;
+  }
+}
+
+/* Tarjeta QR (costado) */
+.tarjeta-qr {
+  flex: 0 0 170px;   // ancho fijo del costado
+  margin: 0;
+  text-align: center;
+
+  // en móvil angosto, ocupa el ancho completo pero se ve compacta
+  @media (max-width: 576px) {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  ion-card-content {
+    padding: 16px;
+  }
+}
+
+.subtitulo-qr {
+  font-size: 13px;
+  font-weight: 600;
+  color: #187b8d;
+  margin-bottom: 10px;
+}
+
+.logo-yape img {
+  width: 100%;
+  max-width: 140px;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+}
+
+.nota-qr {
+  font-size: 11px;
+  color: #8a8a8a;
+  margin-top: 10px;
+  line-height: 1.3;
+}
+
+/* Tarjeta de datos */
+.tarjeta-datos {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.encabezado-seccion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+
+  ion-icon {
+    font-size: 20px;
+    color: #187b8d;
+  }
+}
+
+.titulo {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+.fila {
+  display: flex;
+  gap: 10px;
+}
+
+.fila ion-item {
+  flex: 1;
+}
+
+.input-item {
+  --border-radius: 10px;
+  --border-color: #d8d8d8;
+  --highlight-color-focused: #187b8d;
+  margin-bottom: 12px;
+  --padding-start: 10px;
+
+  ion-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+  }
+}
+
+/* Footer */
+.footer-toolbar {
+  --background: transparent;
+  padding: 8px 10px;
+}
+
+.btn-pagar {
+  height: 52px;
+  --background: #187b8d;
+  --background-activated: #145f6d;
+  --color: white;
+  --border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(24, 123, 141, 0.35);
+}

@@ -20,7 +20,7 @@
           <p class="cantidad-producto">Cant: {{ item.cantidad }}</p>
           <p class="precio-producto">S/ {{ (item.precio * item.cantidad).toFixed(2) }}</p>
         </ion-label>
-        <ion-button slot="end" fill="clear" color="danger" (click)="eliminar(item)" class="btn-eliminar">
+        <ion-button slot="end" fill="clear" color="danger" (click)="eliminar(item)">
           <ion-icon name="trash-outline"></ion-icon>
         </ion-button>
       </ion-item>
@@ -30,18 +30,15 @@
       <span class="total-valor">S/ {{ total().toFixed(2) }}</span>
     </div>
   </div>
+
   <div class="botones-pago">
-    <ion-button expand="block" class="btn-yape" (click)="comprar()">
+    <ion-button expand="block" class="btn-yape" (click)="pagarConYape()">
       <ion-icon slot="start" name="qr-code-outline"></ion-icon>
       Pagar con Yape
     </ion-button>
-    <ion-button expand="block" fill="outline" class="btn-tarjeta" (click)="comprar()">
+    <ion-button expand="block" fill="outline" class="btn-tarjeta" (click)="pagarConTarjeta()">
       <ion-icon slot="start" name="card-outline"></ion-icon>
       Pagar con Tarjeta
-    </ion-button>
-    <ion-button expand="block" fill="outline" class="btn-contraentrega" (click)="comprar()">
-      <ion-icon slot="start" name="cash-outline"></ion-icon>
-      Pago Contraentrega
     </ion-button>
   </div>
 </ion-content>

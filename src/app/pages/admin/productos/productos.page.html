@@ -1,8 +1,10 @@
 <ion-content>
 
   <div class="topbar">
+    <ion-button fill="clear" class="btn-back" routerLink="/admin/dashboard">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </ion-button>
     <img src="https://cdn-icons-png.flaticon.com/512/2966/2966486.png">
-
     <div>
       <h2>Farmasanitas Admin</h2>
       <p>Panel Administrativo</p>
@@ -12,17 +14,11 @@
   <div class="container">
 
     <h1>Gestión de Productos</h1>
-    <p class="subtitulo">
-      Administra medicamentos e inventario
-    </p>
+    <p class="subtitulo">Administra medicamentos e inventario</p>
 
     <!-- FORMULARIO -->
-
     <div class="formulario">
-
-      <h3>
-        {{ editando ? 'Editar Producto' : 'Agregar Medicamento' }}
-      </h3>
+      <h3>{{ editando ? 'Editar Producto' : 'Agregar Medicamento' }}</h3>
 
       <ion-item>
         <ion-input
@@ -31,48 +27,22 @@
         </ion-input>
       </ion-item>
 
-      <!-- PRECIO -->
-
       <div class="control-box">
-
         <label>Precio</label>
-
         <div class="numero-control">
-
-          <ion-button color="danger" (click)="disminuirPrecio()">
-            -
-          </ion-button>
-
+          <ion-button color="danger" (click)="disminuirPrecio()">-</ion-button>
           <span>S/{{ nuevoProducto.precio }}</span>
-
-          <ion-button color="success" (click)="aumentarPrecio()">
-            +
-          </ion-button>
-
+          <ion-button color="success" (click)="aumentarPrecio()">+</ion-button>
         </div>
-
       </div>
 
-      <!-- STOCK -->
-
       <div class="control-box">
-
         <label>Stock</label>
-
         <div class="numero-control">
-
-          <ion-button color="danger" (click)="disminuirStock()">
-            -
-          </ion-button>
-
+          <ion-button color="danger" (click)="disminuirStock()">-</ion-button>
           <span>{{ nuevoProducto.stock }}</span>
-
-          <ion-button color="success" (click)="aumentarStock()">
-            +
-          </ion-button>
-
+          <ion-button color="success" (click)="aumentarStock()">+</ion-button>
         </div>
-
       </div>
 
       <ion-item>
@@ -90,69 +60,51 @@
       </ion-item>
 
       <ion-button expand="block" (click)="agregarProducto()">
-
         {{ editando ? 'GUARDAR CAMBIOS' : 'AGREGAR PRODUCTO' }}
-
       </ion-button>
 
+      <ion-button
+        *ngIf="editando"
+        expand="block"
+        color="medium"
+        (click)="cancelarEdicion()">
+        CANCELAR
+      </ion-button>
     </div>
 
     <!-- PRODUCTOS -->
-
-    <div
-      class="producto-card"
-      *ngFor="let producto of productos; let i = index">
+    <div class="producto-card" *ngFor="let producto of productos">
 
       <div class="producto-header">
-
         <div class="info">
-
           <img [src]="producto.imagen">
-
           <div>
             <h2>{{ producto.nombre }}</h2>
-
             <p>{{ producto.categoria }}</p>
-
             <h3>S/{{ producto.precio }}</h3>
           </div>
-
         </div>
-
-        <div
-          class="stock-bajo"
-          *ngIf="producto.stock < 10">
-
-          Stock Bajo
-
-        </div>
-
+        <div class="stock-bajo" *ngIf="producto.stock < 10">Stock Bajo</div>
       </div>
 
-      <h4>
-        Stock Disponible: {{ producto.stock }}
-      </h4>
+      <h4>Stock Disponible: {{ producto.stock }}</h4>
+
+      <div class="stock-control">
+        <span class="stock-label">Ajustar stock:</span>
+        <div class="numero-control">
+          <ion-button color="danger" size="small" (click)="reducirStock(producto)">−</ion-button>
+          <span>{{ producto.stock }}</span>
+          <ion-button color="success" size="small" (click)="aumentarStockProducto(producto)">+</ion-button>
+        </div>
+      </div>
 
       <div class="botones">
-
-        <ion-button
-          color="warning"
-          expand="block"
-          (click)="editarProducto(producto)">
-
+        <ion-button color="warning" expand="block" (click)="editarProducto(producto)">
           EDITAR
-
         </ion-button>
-
-        <ion-button
-          color="danger"
-          expand="block"
-          (click)="eliminarProducto(i)">
-
+        <ion-button color="danger" expand="block" (click)="confirmarEliminar(producto)">
           ELIMINAR
-
         </ion-button>
-
       </div>
 
     </div>

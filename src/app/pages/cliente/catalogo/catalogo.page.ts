@@ -1,15 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonicModule } from '@ionic/angular';
 import { RouterModule } from '@angular/router';
-
-import { addIcons } from 'ionicons';
 import {
-  cartOutline,
-  arrowBackOutline
-} from 'ionicons/icons';
-
+  IonContent, IonHeader, IonToolbar, IonTitle,
+  IonButtons, IonButton, IonIcon, IonGrid,
+  IonRow, IonCol, IonCard, IonCardHeader,
+  IonCardTitle, IonCardSubtitle, IonCardContent,
+  IonImg, IonBadge, IonFooter
+} from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { cartOutline, arrowBackOutline } from 'ionicons/icons';
 import { CarritoService } from '../../../core/services/carrito.service';
+import { Medicamentos, Medicamento } from '../../../core/services/medicamentos';
 
 @Component({
   selector: 'app-catalogo',
@@ -17,74 +19,41 @@ import { CarritoService } from '../../../core/services/carrito.service';
   styleUrls: ['./catalogo.page.scss'],
   standalone: true,
   imports: [
-    CommonModule,
-    IonicModule,
-    RouterModule
+    CommonModule, RouterModule,
+    IonContent, IonHeader, IonToolbar, IonTitle,
+    IonButtons, IonButton, IonIcon, IonGrid,
+    IonRow, IonCol, IonCard, IonCardHeader,
+    IonCardTitle, IonCardSubtitle, IonCardContent,
+    IonImg, IonBadge, IonFooter
   ]
 })
-export class CatalogoPage {
+export class CatalogoPage implements OnInit {
 
-  constructor(private carritoService: CarritoService){
-    addIcons({
-      'cart-outline': cartOutline,
-      'arrow-back-outline': arrowBackOutline
+  medicamentos: (Medicamento & { cantidad: number })[] = [];
+
+  constructor(
+    private carritoService: CarritoService,
+    private medicamentosService: Medicamentos
+  ) {
+    addIcons({ cartOutline, arrowBackOutline });
+  }
+
+  ngOnInit() {
+    this.medicamentosService.obtenerTodos().subscribe(lista => {
+      this.medicamentos = lista.map(m => ({ ...m, cantidad: 0 }));
+      this.carritoService.medicamentos = this.medicamentos;
     });
   }
 
-  medicamentos = [
-    {
-      nombre: 'Paracetamol',
-      descripcion: 'Para dolor y fiebre',
-      precio: 5,
-      stock: 20,
-      cantidad: 0,
-      imagen: 'assets/medicamentos/Paracetamol.jpg'
-    },
-    {
-      nombre: 'Ibuprofeno',
-      descripcion: 'Antiinflamatorio',
-      precio: 8,
-      stock: 15,
-      cantidad: 0,
-      imagen: 'assets/medicamentos/Ibuprofeno.jpg'
-    },
-    {
-      nombre: 'Alcohol',
-      descripcion: 'Desinfectante',
-      precio: 12,
-      stock: 10,
-      cantidad: 0,
-      imagen: 'assets/medicamentos/Alcohol.jpg'
-    },
-    {
-      nombre: 'Jarabe',
-      descripcion: 'Para la tos',
-      precio: 15,
-      stock: 8,
-      cantidad: 0,
-      imagen: 'assets/medicamentos/Jarabe.jpg'
-    }
-  ];
-
-  ngOnInit() {
-    this.carritoService.medicamentos = this.medicamentos;
+  agregar(item: any) {
+    if (item.cantidad < item.stock) item.cantidad++;
   }
 
-  agregar(item:any){
-    if(item.cantidad < item.stock){
-      item.cantidad++;
-    }
+  quitar(item: any) {
+    if (item.cantidad > 0) item.cantidad--;
   }
 
-  quitar(item:any){
-    if(item.cantidad > 0){
-      item.cantidad--;
-    }
-  }
-
-  totalItems(){
-    return this.medicamentos.reduce(
-      (total:any, item:any) => total + item.cantidad, 0
-    );
+  totalItems() {
+    return this.medicamentos.reduce((total, item) => total + item.cantidad, 0);
   }
 }

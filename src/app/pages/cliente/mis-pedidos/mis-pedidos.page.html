@@ -1,104 +1,75 @@
 <ion-header>
-
   <ion-toolbar class="toolbar">
-
-    <div class="header-container">
-
-      <div class="logo-section">
-
+    <ion-buttons slot="start">
+      <ion-button routerLink="/cliente/inicio">
         <ion-icon name="arrow-back-outline" class="back-icon"></ion-icon>
-
-        <div class="logo-circle">
-          ✚
-        </div>
-
-        <span class="titulo">
-          Farmasonitas
-        </span>
-
-      </div>
-
-      <div class="cart-icon">
-        <ion-icon name="cart-outline"></ion-icon>
-      </div>
-
+      </ion-button>
+    </ion-buttons>
+    <div class="logo-section">
+      <div class="logo-circle">✚</div>
+      <span class="titulo">Farmasonitas</span>
     </div>
-
   </ion-toolbar>
-
 </ion-header>
 
 <ion-content class="contenido">
 
   <div class="titulo-pagina">
     <h1>Mis Pedidos</h1>
-    <p>Consulta el estado de tus pedidos</p>
+    <p>{{ pedidos.length }} pedido(s) realizados</p>
   </div>
 
-  <ion-card
-    *ngFor="let pedido of pedidos"
-    class="pedido-card">
+  <div class="vacio" *ngIf="pedidos.length === 0">
+    <ion-icon name="cube-outline"></ion-icon>
+    <p>Aún no tienes pedidos</p>
+  </div>
 
-    <ion-card-content>
+  <div class="pedido-card" *ngFor="let pedido of pedidos">
 
-      <div class="pedido-top">
-
-        <div>
-          <p class="fecha">
-            {{ pedido.fecha }}
-          </p>
-
-          <h2>
-            Pedido {{ pedido.id }}
-          </h2>
-        </div>
-
-        <ion-badge
-          [color]="
-            pedido.estado === 'Entregado'
-            ? 'success'
-            : 'warning'
-          ">
-
+    <!-- Estado grande y claro -->
+    <div class="estado-section" [style.border-color]="colorEstado(pedido.estado)">
+      <ion-icon
+        [name]="iconoEstado(pedido.estado)"
+        [style.color]="colorEstado(pedido.estado)"
+        class="estado-icono">
+      </ion-icon>
+      <div class="estado-texto">
+        <span class="estado-label">Estado del pedido</span>
+        <span class="estado-valor" [style.color]="colorEstado(pedido.estado)">
           {{ pedido.estado }}
-
-        </ion-badge>
-
-      </div>
-
-      <div
-        *ngFor="let producto of pedido.productos"
-        class="producto">
-
-        <img
-          [src]="producto.imagen"
-          alt="producto">
-
-        <div class="info-producto">
-
-          <h3>{{ producto.nombre }}</h3>
-
-          <p>
-            Cantidad: {{ producto.cantidad }}
-          </p>
-
-        </div>
-
-        <div class="precio">
-          S/ {{ producto.precio }}
-        </div>
-
-      </div>
-
-      <div class="total">
-        Total Pagado:
-        <span>
-          S/ {{ pedido.total }}
         </span>
       </div>
+    </div>
 
-    </ion-card-content>
+    <!-- Info básica -->
+    <div class="pedido-info">
+      <div class="info-row">
+        <span class="info-lbl">Dirección</span>
+        <span class="info-val">{{ pedido.direccion }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-lbl">Método de pago</span>
+        <span class="info-val">{{ pedido.metodoPago }}</span>
+      </div>
+      <div class="info-row" *ngIf="pedido.repartidor">
+        <span class="info-lbl">Repartidor</span>
+        <span class="info-val">{{ pedido.repartidor }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-lbl">Total</span>
+        <span class="info-val total-val">S/ {{ pedido.total }}</span>
+      </div>
+    </div>
 
-  </ion-card>
+    <!-- Productos -->
+    <div class="productos-mini">
+      <div class="prod-mini" *ngFor="let p of pedido.productos">
+        <span class="prod-punto">•</span>
+        <span>{{ p.nombre }}</span>
+        <span class="prod-cant">x{{ p.cantidad }}</span>
+      </div>
+    </div>
+
+  </div>
 
 </ion-content>

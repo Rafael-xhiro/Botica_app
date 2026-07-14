@@ -36,6 +36,18 @@ export const routes: Routes = [
       import('./pages/cliente/carrito/carrito.page').then(m => m.CarritoPage),
   },
   {
+  path: 'cliente/pago-tarjeta',
+  canActivate: [authGuard],
+  loadComponent: () =>
+    import('./pages/cliente/pago/pago-tarjeta.page').then(m => m.PagoTarjetaPage),
+},
+{
+  path: 'cliente/pago-yape',
+  canActivate: [authGuard],
+  loadComponent: () =>
+    import('./pages/cliente/pago/pago-yape.page').then(m => m.PagoYapePage),
+},
+  {
     path: 'cliente/mis-pedidos',
     canActivate: [authGuard],
     loadComponent: () =>

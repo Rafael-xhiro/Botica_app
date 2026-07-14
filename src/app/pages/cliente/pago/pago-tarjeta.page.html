@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar class="toolbar-custom">
+    <ion-buttons slot="start">
+      <ion-button routerLink="/cliente/carrito">
+        <ion-icon name="arrow-back-outline" class="icono-retroceso"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="titulo-logo">
+        <div class="logo-circle-mini"><span class="logo-asterisco">✱</span></div>
+        <span>Farmasonitas</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="light">
+  <div class="contenedor">
+    <ion-card>
+      <ion-card-content>
+
+        <p class="seguro">🔒 Todas las transacciones son seguras y cifradas</p>
+
+        <ion-item>
+          <ion-label position="stacked">Dirección de entrega</ion-label>
+          <ion-input
+            type="text"
+            placeholder="Ej: Av. Los Olivos 123, Lima"
+            [(ngModel)]="direccion">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Titular de la tarjeta</ion-label>
+          <ion-input
+            type="text"
+            placeholder="Nombre completo"
+            [(ngModel)]="titular">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Número de tarjeta</ion-label>
+          <ion-input
+            type="text"
+            maxlength="16"
+            placeholder="1234 5678 9012 3456"
+            [(ngModel)]="numeroTarjeta">
+          </ion-input>
+        </ion-item>
+
+        <div class="fila">
+          <ion-item>
+            <ion-label position="stacked">Mes</ion-label>
+            <ion-select [(ngModel)]="mesExpiracion">
+              <ion-select-option *ngFor="let m of meses" [value]="m">{{ m }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Año</ion-label>
+            <ion-select [(ngModel)]="anioExpiracion">
+              <ion-select-option *ngFor="let a of anios" [value]="a">{{ a }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">CVV</ion-label>
+            <ion-input type="password" maxlength="4" placeholder="123" [(ngModel)]="cvv"></ion-input>
+          </ion-item>
+        </div>
+
+        <ion-item lines="none">
+          <ion-checkbox slot="start" [(ngModel)]="guardarTarjeta"></ion-checkbox>
+          <ion-label>Recordar esta tarjeta</ion-label>
+        </ion-item>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button expand="block" class="btn-pagar" (click)="pagar()">
+      Pagar Ahora
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>
